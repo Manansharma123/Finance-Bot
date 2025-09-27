@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartBudget - AI-Powered Expense Tracking</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>SmartBudget</h1>
+            <p>AI-powered expense tracking and budget prediction</p>
+            <div id="user-info" style="text-align: right; padding: 10px; color: white; font-size: 0.9rem;">
+                <!-- User info will be populated here -->
+            </div>
+        </header>
+
+        <main>
+            <section class="dashboard">
+                <h2>Financial Dashboard</h2>
+                
+                <div class="notification-bar">
+                    <div id="notifications-container"></div>
+                </div>
+                
+                <div class="dashboard-grid">
+                    <div class="card">
+                        <h3>Budget Status</h3>
+                        <ul id="alerts-list">
+                            <li>Loading alerts...</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>Budget Predictions</h3>
+                        <ul id="predictions-list">
+                            <li>Loading predictions...</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>Spending by Category</h3>
+                        <canvas id="category-chart"></canvas>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>Financial Insights</h3>
+                        <div id="insights-content">
+                            <p>Loading advanced insights...</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>Spending Trends</h3>
+                        <canvas id="trends-chart"></canvas>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>Recommendations</h3>
+                        <ul id="recommendations-list">
+                            <li>Loading recommendations...</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="quick-summary">
+                    <h3>Monthly Summary</h3>
+                    <div id="quick-summary-content">
+                        <p>Loading summary...</p>
+                    </div>
+                </div>
+                
+                <div class="reporting-section">
+                    <h3>Reports & Export</h3>
+                    <div class="report-controls">
+                        <button id="monthly-report-btn">Monthly Summary</button>
+                        <button id="export-csv-btn">Export to CSV</button>
+                        <button id="category-analysis-btn">Category Analysis</button>
+                    </div>
+                    <div id="report-output"></div>
+                </div>
+            </section>
+
+            <section class="expense-form-section">
+                <h2>Add New Expense</h2>
+                <form id="expense-form">
+                    <div class="form-group">
+                        <label for="amount">Amount ($):</label>
+                        <input type="number" id="amount" step="0.01" min="0" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="category">Category:</label>
+                        <select id="category" required>
+                            <option value="food">Food</option>
+                            <option value="transportation">Transportation</option>
+                            <option value="entertainment">Entertainment</option>
+                            <option value="utilities">Utilities</option>
+                            <option value="healthcare">Healthcare</option>
+                            <option value="shopping">Shopping</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="description">Description:</label>
+                        <input type="text" id="description" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="date">Date:</label>
+                        <input type="date" id="date" required>
+                    </div>
+                    
+                    <button type="submit">Add Expense</button>
+                </form>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2023 SmartBudget. AI-powered financial management.</p>
+            <p><a href="login.html" id="logout-link" style="color: #667eea;">Logout</a></p>
+        </footer>
+    </div>
+
+    <script>
+        // Check if user is logged in
+        window.addEventListener('DOMContentLoaded', function() {
+            const userData = localStorage.getItem('smartbudgetUser');
+            if (!userData) {
+                // Redirect to login page if not logged in
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            const user = JSON.parse(userData);
+            if (!user.loggedIn) {
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            // Display user info
+            document.getElementById('user-info').innerHTML = `Welcome, ${user.name} | <a href="login.html" style="color: white; text-decoration: underline;" id="logout-link">Logout</a>`;
+            
+            // Handle logout
+            document.getElementById('logout-link').addEventListener('click', function(e) {
+                e.preventDefault();
+                const userData = JSON.parse(localStorage.getItem('smartbudgetUser'));
+                userData.loggedIn = false;
+                localStorage.setItem('smartbudgetUser', JSON.stringify(userData));
+                window.location.href = 'login.html';
+            });
+        });
+    </script>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

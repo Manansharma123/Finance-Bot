@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartBudget - Login</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-form">
+            <h1>SmartBudget</h1>
+            <p>AI-powered expense tracking and budget prediction</p>
+            
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="name">Full Name:</label>
+                    <input type="text" id="name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Phone Number:</label>
+                    <input type="tel" id="phone" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email Address:</label>
+                    <input type="email" id="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" value="0000" required>
+                </div>
+                
+                <button type="submit">Login</button>
+                
+                <div class="login-footer">
+                    <p>Don't have an account? <a href="#" id="show-register">Register</a></p>
+                </div>
+            </form>
+            
+            <div class="register-form" id="register-form" style="display: none;">
+                <h2>Create Account</h2>
+                <form id="register-form-inner">
+                    <div class="form-group">
+                        <label for="reg-name">Full Name:</label>
+                        <input type="text" id="reg-name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="reg-phone">Phone Number:</label>
+                        <input type="tel" id="reg-phone" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="reg-email">Email Address:</label>
+                        <input type="email" id="reg-email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="reg-password">Password:</label>
+                        <input type="password" id="reg-password" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="reg-confirm-password">Confirm Password:</label>
+                        <input type="password" id="reg-confirm-password" required>
+                    </div>
+                    
+                    <button type="submit">Create Account</button>
+                    
+                    <div class="login-footer">
+                        <p>Already have an account? <a href="#" id="show-login">Login</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Toggle between login and register forms
+        document.getElementById('show-register').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.querySelector('.login-form form').style.display = 'none';
+            document.getElementById('register-form').style.display = 'block';
+        });
+        
+        document.getElementById('show-login').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.querySelector('.login-form form').style.display = 'block';
+            document.getElementById('register-form').style.display = 'none';
+        });
+        
+        // Handle login form submission
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            // Simple validation (in a real app, this would be more robust)
+            if (password === '0000') {
+                // Store user data in localStorage for demo purposes
+                const userData = {
+                    name: name,
+                    phone: phone,
+                    email: email,
+                    loggedIn: true
+                };
+                
+                localStorage.setItem('smartbudgetUser', JSON.stringify(userData));
+                
+                // Redirect to main app
+                window.location.href = 'index.html';
+            } else {
+                alert('Invalid password. Please use 0000 as the password.');
+            }
+        });
+        
+        // Handle register form submission
+        document.getElementById('register-form-inner').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('reg-name').value;
+            const phone = document.getElementById('reg-phone').value;
+            const email = document.getElementById('reg-email').value;
+            const password = document.getElementById('reg-password').value;
+            const confirmPassword = document.getElementById('reg-confirm-password').value;
+            
+            // Simple validation
+            if (password !== confirmPassword) {
+                alert('Passwords do not match.');
+                return;
+            }
+            
+            if (password.length < 4) {
+                alert('Password must be at least 4 characters.');
+                return;
+            }
+            
+            // Store user data in localStorage for demo purposes
+            const userData = {
+                name: name,
+                phone: phone,
+                email: email,
+                loggedIn: true
+            };
+            
+            localStorage.setItem('smartbudgetUser', JSON.stringify(userData));
+            
+            // Redirect to main app
+            window.location.href = 'index.html';
+        });
+        
+        // Check if user is already logged in
+        window.addEventListener('DOMContentLoaded', function() {
+            const userData = localStorage.getItem('smartbudgetUser');
+            if (userData) {
+                const user = JSON.parse(userData);
+                if (user.loggedIn) {
+                    window.location.href = 'index.html';
+                }
+            }
+        });
+    </script>
+</body>
+</html>
